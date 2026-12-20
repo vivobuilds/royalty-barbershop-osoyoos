@@ -31,10 +31,13 @@ a{color:inherit}
 .scene img{position:absolute;inset:0;width:100%;height:100%}
 .lit{animation:lights 1.8s .35s cubic-bezier(.3,0,.2,1) both}
 @keyframes lights{0%{opacity:0}18%{opacity:.35}26%{opacity:.12}100%{opacity:1}}
-nav{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1.3rem var(--edge);border-bottom:1px solid #ffffff1f;background:#000}
+nav{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1.35rem max(2rem,var(--edge));background:linear-gradient(#000 65%,transparent)}
+/* the floating capsule sits just outside the content edge */
+nav::before{content:"";position:absolute;z-index:-1;inset:.6rem max(.6rem,var(--edge) - 1.4rem);border:1px solid #ffffff1c;border-radius:999px;background:linear-gradient(#ffffff0a,#ffffff04)}
 nav div{display:flex;align-items:center;gap:2rem}
-nav div a{text-decoration:none}nav div a:hover{color:var(--gold)}
-.pill{border:1px solid var(--gold);border-radius:4px;padding:.5rem 1.15rem;white-space:nowrap}
+nav div a{text-decoration:none;color:#9d978b;transition:color .2s}nav div a:hover{color:var(--text)}
+nav div .pill{display:flex;align-items:center;gap:.7rem;border:1px solid #cfa65b99;border-radius:999px;padding:.4rem .45rem .4rem 1.2rem;white-space:nowrap;color:var(--gold)}nav div .pill:hover{color:var(--gold);border-color:var(--gold)}
+.go{display:grid;place-items:center;width:1.6rem;height:1.6rem;border:1px solid currentColor;border-radius:50%;font-size:1.05rem;line-height:1}
 .say{position:relative;margin-block:auto;padding:3rem var(--edge) 5rem}
 h1{font-size:clamp(3.6rem,8.2vw,7.2rem);line-height:.95}
 .say>p{max-width:33ch;margin-top:1.6rem;font-size:1.2rem;color:#d9d2c4}
@@ -77,7 +80,7 @@ footer{background:#000;border-top:1px solid var(--line);padding:2.5rem var(--edg
 <p class="note">Design concept by Vivo Builds. This is not the shop's official website.</p>
 <header class="hero">
  <nav aria-label="Main"><a class="logo" href="#"><span>Royalty Barbershop</span><svg class="crown" stroke-width="56" viewBox="90 90 1430 768" aria-hidden="true"><use href="#c" x="90" y="90" width="1430" height="768"/></svg></a>
-  <div><a class="link" href="#services">Services</a><a class="link" href="#josh">Josh</a><a class="link" href="#visit">Visit</a><a class="pill" href="tel:+12504085056" aria-label="Call 250-408-5056">Call<span class="link"> 250-408-5056</span></a></div></nav>
+  <div><a class="link" href="#services">Services</a><a class="link" href="#josh">Josh</a><a class="link" href="#visit">Visit</a><a class="pill" href="tel:+12504085056" aria-label="Call 250-408-5056"><span>Call<span class="link"> 250-408-5056</span></span><span class="go" aria-hidden="true">&rsaquo;</span></a></div></nav>
  <div class="say">
   <h1>Have<br>a seat.</h1>
   <p>Haircuts and beard trims with Josh. Walk in Monday to Friday, 9&nbsp;to&nbsp;5.</p>
